@@ -364,7 +364,7 @@
   /* ---------- PROJECTS ---------- */
   .proj-grid{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
   }
   .proj-card{
@@ -404,6 +404,22 @@
     font-size: 0.72rem;
     text-transform: uppercase;
     color: var(--ink-soft);
+  }
+  .proj-card .btn{ align-self: flex-start; }
+
+  /* Imagen opcional de la tarjeta: solo ocupa espacio si se agrega el bloque .proj-media */
+  .proj-media{
+    margin: -24px -24px 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 18px 18px 0 0;
+    overflow: hidden;
+    background: var(--surface-soft);
+  }
+  .proj-media img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 
   /* ---------- CONTACT / FOOTER ---------- */
@@ -653,6 +669,28 @@
       datos y backend.
     </p>
    <div class="proj-grid reveal">
+      <article class="proj-card">
+        <!--
+          Para sumar una captura o gráfico, descomentá este bloque y poné la ruta de la imagen:
+          <figure class="proj-media">
+            <img src="img/fraude-dashboard.png" alt="Descripción de la imagen" loading="lazy">
+          </figure>
+        -->
+        <span class="proj-tag">Machine Learning · API</span>
+        <h3>Detección de Fraude Financiero</h3>
+        <p>
+          Pipeline end-to-end de Machine Learning para detectar fraude en transacciones bancarias.
+          Limpia los datos y genera features con Pandas, los almacena en PostgreSQL y entrena modelos
+          de Random Forest y XGBoost, eligiendo el mejor según AUC-ROC. Las predicciones se exponen
+          mediante una API REST con FastAPI en Docker y se presentan en dashboards de Power BI.
+        </p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Scikit-Learn</span>
+          <span class="chip">XGBoost</span><span class="chip">PostgreSQL</span><span class="chip">FastAPI</span>
+          <span class="chip">Docker</span><span class="chip">Power BI</span>
+        </div>
+        <a class="btn btn-outline" href="https://github.com/luLemberger/Deteccion_de_Fraude_Financiero" target="_blank" rel="noopener">Ver en GitHub ↗</a>
+      </article>
     </div>
   </div>
 </section>
