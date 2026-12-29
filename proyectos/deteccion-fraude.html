@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detección de Fraude Financiero · Luciana Lemberger</title>
+<meta name="description" content="Pipeline end-to-end de Machine Learning para detectar fraude en transacciones bancarias, con API REST y dashboard interactivo en Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="nav-name" href="../index.html">Luciana Lemberger</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">Sobre mí</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#experiencia">Experiencia</a></li>
+      <li><a href="../index.html#proyectos">Proyectos</a></li>
+      <li><a href="../index.html#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="detail-head">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#proyectos">← Volver a proyectos</a>
+      <span class="proj-tag" style="display:block;">Machine Learning · API</span>
+      <h1>Detección de Fraude Financiero</h1>
+      <p class="detail-lead">
+        Pipeline end-to-end de Machine Learning para detectar fraude en transacciones bancarias.
+        A partir de transacciones históricas clasificadas como fraudulentas o legítimas, entrena un
+        modelo predictivo, expone las predicciones mediante una API contenerizada con Docker y
+        presenta los resultados en dashboards interactivos de Power BI.
+      </p>
+      <div class="detail-actions">
+        <a class="btn btn-fill" href="https://github.com/luLemberger/Deteccion_de_Fraude_Financiero" target="_blank" rel="noopener">Ver en GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <div class="detail-block reveal">
+      <h2>Dashboard interactivo en Power BI</h2>
+      <figure class="media">
+        <video controls preload="metadata" playsinline>
+          <source src="../media/deteccion-fraude/dashboard-power-bi.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+        <figcaption>
+          Dashboard “Análisis de fraude”: indicadores generales, fraudes por categoría, evolución
+          temporal y concentración por día de la semana, filtrable por estado, categoría, mes y día.
+        </figcaption>
+      </figure>
+    </div>
+
+    <!--
+      Para sumar más capturas o videos, copiá el archivo a media/deteccion-fraude/ y agregá un bloque así:
+      <div class="detail-block">
+        <h2>Título de la sección</h2>
+        <div class="media-grid">
+          <figure class="media">
+            <img src="../media/deteccion-fraude/nombre.png" alt="Descripción de la imagen" loading="lazy">
+            <figcaption>Texto opcional</figcaption>
+          </figure>
+        </div>
+      </div>
+    -->
+
+    <div class="detail-block reveal">
+      <h2>Cómo funciona</h2>
+      <div class="edu-card">
+        <ul class="course-list">
+          <li>
+            <span class="course-title">1. Ingesta de datos</span>
+            <div class="course-desc">Lee transacciones desde CSV de Kaggle. Si no hay una cuenta asociada, genera datos sintéticos similares a los del dataset.</div>
+          </li>
+          <li>
+            <span class="course-title">2. ETL y feature engineering</span>
+            <div class="course-desc">Limpieza y creación de variables con Pandas (por ejemplo, la distancia entre el cliente y el comercio), y carga en PostgreSQL.</div>
+          </li>
+          <li>
+            <span class="course-title">3. Entrenamiento</span>
+            <div class="course-desc">Entrena Random Forest y XGBoost, compara sus métricas y selecciona automáticamente el mejor modelo según AUC-ROC.</div>
+          </li>
+          <li>
+            <span class="course-title">4. API REST</span>
+            <div class="course-desc">Un endpoint POST /predict con FastAPI recibe los datos de una transacción y responde si es fraude y con qué probabilidad. Cada predicción se guarda en PostgreSQL.</div>
+          </li>
+          <li>
+            <span class="course-title">5. Visualización</span>
+            <div class="course-desc">Power BI se conecta a PostgreSQL y consume una vista ya unificada para armar el dashboard interactivo.</div>
+          </li>
+        </ul>
+      </div>
+      <p class="detail-note">
+        Todo el entorno (base de datos y API) se levanta con Docker Compose, y el repositorio incluye
+        tests automáticos con pytest ejecutados en GitHub Actions.
+      </p>
+    </div>
+
+    <div class="detail-block reveal">
+      <h2>Resultados del modelo</h2>
+      <div class="about-grid">
+        <p>
+          El modelo seleccionado fue XGBoost. En detección de fraude la métrica prioritaria es el
+          Recall: interesa no dejar pasar fraudes. La Precision más baja es esperable en un dataset
+          con un fuerte desbalance de clases (alrededor de 0,5 % de fraudes).
+        </p>
+        <div class="fact-card">
+          <dl>
+            <dt>Dataset</dt>
+            <dd>1.852.394 transacciones</dd>
+            <dt>Entrenamiento / Test</dt>
+            <dd>1.481.915 / 370.479</dd>
+            <dt>AUC-ROC</dt>
+            <dd>0,9983</dd>
+            <dt>Recall</dt>
+            <dd>0,9751</dd>
+            <dt>Precision</dt>
+            <dd>0,2418</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="detail-note">Métricas sobre el conjunto de test.</p>
+    </div>
+
+    <div class="detail-block reveal">
+      <h2>Tecnologías</h2>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Scikit-Learn</span>
+        <span class="chip">XGBoost</span><span class="chip">PostgreSQL</span><span class="chip">FastAPI</span>
+        <span class="chip">Docker</span><span class="chip">Power BI</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a class="btn btn-outline" href="../index.html#proyectos">← Volver a proyectos</a>
+      <a class="btn btn-fill" href="https://github.com/luLemberger/Deteccion_de_Fraude_Financiero" target="_blank" rel="noopener">Ver en GitHub ↗</a>
+    </div>
+    <div class="foot-note">Luciana Lemberger — Data Analyst &amp; Backend Developer</div>
+  </div>
+</footer>
+
+<script src="../assets/main.js" defer></script>
+</body>
+</html>
